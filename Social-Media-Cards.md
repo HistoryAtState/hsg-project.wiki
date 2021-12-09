@@ -138,7 +138,7 @@ As the population of Open Graph metadata is triggered from the same template fun
 </div>
 ```
 
-Any templating function that supports customising the Open Graph for this page must support parameters given by attributes in the HTML template file: `data-template-open-graph`, `data-template-open-graph-keys`, `data-template-open-graph-keys-exclude`, and `data-template-open-graph-keys-add`.
+Any templating function that supports customising the Open Graph for this page must support parameters given by attributes in the HTML template file: `data-template-open-graph-keys`, `data-template-open-graph-keys-exclude`, and `data-template-open-graph-keys-add`.
 
 ### Specifying hard-coded Open Graph properties
 

@@ -187,7 +187,7 @@ Now, anytime you need to publish to HSG, you can connect to the VPN.
 
 1. Publish the changes to HSG in oXygen using the Tools dropdown menu > `Upload current file to history.state.gov`. 
 
-    Before you publish the first time, you must first enter the password provided to you [during your training](training-checklist) for the HSG production servers. To do this, in oXygen's External Tools toolbar dropdown menu under the `Setup & maintenance section`, select `5. Enter server credentials`.
+    Before you publish the first time, you must first enter the password provided to you [during your training](training-checklist) for the HSG production servers. To do this, in oXygen's External Tools toolbar dropdown menu under the `Setup & maintenance section`, select `5. Enter production server credentials`.
 
 ## Keep up with everyone's latest work
 

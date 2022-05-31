@@ -31,6 +31,8 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
 1. With Homebrew updated, we will use it to make sure you have all of the HSG software dependencies installed. Run the following commands to install any missing dependencies:
 
+        brew uninstall --cask java
+        
         brew tap bell-sw/liberica
         
         brew install liberica-jdk8-full exist-db github openvpn-connect

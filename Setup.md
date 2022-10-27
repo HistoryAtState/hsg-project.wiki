@@ -1,6 +1,6 @@
 # Set up a history.state.gov Development Environment
 
-> Last updated on April 23, 2021. (**Note:** To update an existing HSG Development Environment, use [these directions](update).)
+> **Note:** To update an existing HSG Development Environment, use [these directions](update).
 
 The history.state.gov (HSG) Development Environment requires a modern computer with ample memory and storage and a suite of software. These directions lead you through installing this software, checking out GitHub repositories, and setting up oXygen to access the files in the history.state.gov project. If you need to preview how files will look on the history.state.gov website before you publish them, there are further directions for starting eXist and populating the database, at which point you will have a fully functional copy of the website running on your computer. The directions also describe how to save your work by committing it to our version control system and, once you are ready to publish it, how to upload your work to the website.
 

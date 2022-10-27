@@ -1,7 +1,5 @@
 # Update your history.state.gov Development Environment
 
-> Last updated on April 15, 2021.
-
 These directions assume you have a [fully configured](setup) history.state.gov Development Environment and that you need to update your system so that it contains the latest operating system, software dependencies, core applications, and configurations.
 
 ## Install system updates

@@ -9,7 +9,7 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 - A computer with:
     - 16 GB of RAM, but at least 8 GB of RAM. This is to accommodate editing large XML files in oXygen, and running eXist, a web browser, and other apps at the same time.
     - 50 GB of available storage space. An SSD is recommended for best performance.
-    - The Mac operating system (macOS). While macOS is not strictly necessary, we provide our own support, so you'll be on your own in finding methods for installing the required software and adapting scripts, etc. to Windows or Linux.
+    - The Mac operating system (macOS). While macOS is not strictly necessary, we provide our own support and don't currently have resources for supporting other operating systems, so you'll be on your own in finding methods for installing the required software and adapting scripts, etc. to Windows or Linux.
 - A GitHub account
     - If you don't have one, please create one at https://github.com/join.
     - Make note of your credentials (username & password), since you will need these for the steps below.
@@ -19,7 +19,6 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 ## Install system updates
 
 1. From the Apple () menu in the top-left corner of your screen, choose `About This Mac`. Select the `Software Update` button and install any available software updates. If you are running a version of macOS lower than 11 (Big Sur), here is the link to the [macOS Big Sur webpage](https://support.apple.com/en-us/HT201475) listing requirements and instructions for upgrading. 
-    - If your computer cannot run macOS Big Sur (11), worry not; all of our software is still compatible with systems as old as macOS Catalina (10.15), but the directions below assume that you have Big Sur.
 
 1. Open the App Store (using the Spotlight (🔍) icon in the menu bar, search for `App Store`; or in Finder, select `Go` > `Applications`, and find `App Store` in the list of applications), select the `Updates` tab, and install all available updates. 
 

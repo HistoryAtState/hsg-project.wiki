@@ -1,6 +1,7 @@
 NOTE: These steps assume that you have already received a final PDF for the volume that you have cropped, renamed according to FRUS file naming conventions, and uploaded to S3.  
 
 ##  1. Edit Volume Metadata
+
 In order to be able to create the shell file, you must first edit the metadata file for the volume and upload it to the localhost. 
 	
 Open the volume’s corresponding volume XML file in `hsg-project/repos/frus/bibliography` and copy and paste the first two paragraphs of the press release in `<summary>`. Since this file is not coded in TEI XML, when you tag paragraphs and text styling you will need to add the TEI prefix and namespace to each tag (ex. `<tei:p xmlns:tei="http://www.tei-c.org/ns/1.0"> and <tei:hi rend="italic">`). You also need to provide any missing information in the file (ISBN, General Editor, publication date, etc.) and correct information already there. 
@@ -50,13 +51,14 @@ When you receive the final XML for your volume, you will largely follow the same
 
 ## 4. Generate TIFFs, PNGs, and eBooks
 
-NOTE: In order to make TIFFs and PNGs, you need to already have Homebrew, Ghostscript, and Imagemagick installed. If you have already installed these dependencies, skip the steps below. 
+NOTE: In order to make TIFFs and PNGs, you need to already have Homebrew, Ghostscript, Imagemagick, and ExifTool installed. If you have already installed these dependencies, skip the steps below. 
 
-### 4a. INSTALL HOMEBREW, GHOSTSCRIPT, IMAGEMAGICK
+### 4a. INSTALL HOMEBREW, GHOSTSCRIPT, IMAGEMAGICK, EXIFTOOL
 
 1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#installing-dependencies>, specifically, numbers 3 and 4.
 2. In Terminal, enter `brew install imagemagick` to install Imagemagick
-3. Then, paste `brew install gs` to install Ghostscript. 
+3. Then, enter `brew install gs` to install Ghostscript. 
+4. Finally, enter `brew install exiftool` to install the ExifTool utility
 
 ### 4b. CREATE TIFFS AND PNGS
 
@@ -79,7 +81,13 @@ If you have the final pdf of the volume, you can make TIFFs and PNGs while you w
 
     This transforms the tiffs into screen resolution pngs that are in the “medium” folder. 
 
-This final step takes significantly longer to complete so be sure that the process is done running before you upload the page images to S3. When this is done running, upload the parent folder with the 3 subfolders to S3 in the directory `static.history.state.gov.v2/frus` 
+    This step takes significantly longer to complete so be sure that the process is done running before you proceed.
+
+5. Run the following to save metadata about the image's size:
+
+        exiftool -X -r -IFD0:ImageWidth -IFD0:ImageHeight **/*.tif > tiff-exif.xml; exiftool -X -r -PNG:ImageWidth -PNG:ImageHeight **/*.png > medium-exif.xml
+
+6. Finally, upload the upload the parent folder with the 3 subfolders (medium, pdf, and tiff) and 2 XML files (tiff-exif.xml and medium-exif.xml) to S3 in the directory `static.history.state.gov.v2/frus` 
 
 ---
 

@@ -101,19 +101,8 @@ If you have the final pdf of the volume, you can make TIFFs and PNGs while you w
 
 ### 4c. INSTALL CALIBRE
 
-1. Download the Calibre application:
-  - If you are working on a Mac, download via https://calibre-ebook.com/download_osx
-  - If you are working on a Windows, download via https://calibre-ebook.com/download_windows
-2. Double-click on the .dmg file you downloaded to open a folder window.
-3. Drag the Calibre book icon to the Applications folder within the window.
-  - This action should begin the copying of Calibre to your local computer's Applications.
-  - Your local Applications folder should then open automatically.
-4. Double-click on the new Calibre icon in your local Applications folder to open the program for the first time.
-5. In the set-up screen:
-  - Accept the defaults on the first screen. Click "Next >"
-  - Keep the default "Generic" in Manufacturers and "Generic e-ink device" in Devices. Click "Next >"
-  - Click "Finish" to complete setup.
-  - The Calibre application should then start.
+1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#installing-dependencies>, specifically, numbers 3 and 4.
+2. In Terminal, enter `brew install calibre` to install Calibre
 
 ### 4d. CREATE EBOOKS
 

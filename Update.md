@@ -22,27 +22,21 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
         brew update && brew upgrade
 
-    This may take several minutes if it's been a long time since you've performed this action. Homebrew may display an error, saying that it cannot directly update a "shallow clone," in which case you should run the two additional `git` commands that it specifies. Then re-run the original command above to update Homebrew.
+    This may take several minutes if it's been a long time since you've performed this action. 
 
 ## Update HSG software dependencies
 
 1. With Homebrew updated, we will use it to make sure you have all of the HSG software dependencies installed. Run the following commands to install any missing dependencies:
 
-        brew uninstall liberica-jdk8-full
-        
+        brew uninstall liberica-jdk8-full node node@10
+
         brew untap bell-sw/liberica
 
         brew tap homebrew/cask-versions
         
-        brew install temurin8 exist-db github openvpn-connect oxygen-xml-editor
+        brew install temurin8
 
-        brew uninstall node node@10
-
-        brew install ant git maven
-
-        git config --global pull.rebase false
-
-    If any of the applications are already installed, Homebrew will skip them, retaining the existing installation. 
+    If prompted, enter the password for your the user account on your Mac. If any of the applications are already installed, Homebrew will skip them, retaining the existing installation. 
 
 1. Install [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS:
 
@@ -56,7 +50,7 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
         npm install -g gulp bower
 
-1. Make sure that the following icons are in your Dock: eXist-db, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect. If any are not there, go to Finder, and select `Go > Applications`, and drag the respective applications' icons into the dock. (It's likely that oXygen XML Editor will disappear from your Dock as a result of the command above, due to [a known issue with Homebrew](https://github.com/Homebrew/homebrew-cask/issues/102721). Please add oXygen back to your Dock for easy access.)
+1. Make sure that the following icons are in your Dock: eXist-db, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect. If any are not there, go to Finder, and select `Go > Applications`, and drag the respective applications' icons into the dock. (It's likely that the icons of updated apps will disappear from your Dock as a result of the command above, due to [a known issue with Homebrew](https://github.com/Homebrew/homebrew-cask/issues/102721).)
 
 1. Run `brew doctor` to check your Homebrew installation, and follow any instructions to resolve problems that it reports. Keep running `brew doctor` until it reports:
 

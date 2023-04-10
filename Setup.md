@@ -76,7 +76,7 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
 1. Close the current Terminal window, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that nvm's settings take effect before the next commands.
 
-1. In the new Terminal window, install our required version of Node.JS and two Node.JS-based dependencies
+1. In the new Terminal window, install our required version of Node.JS and two Node.JS-based dependencies:
 
         nvm install 17.6.0
 
@@ -90,9 +90,9 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
 1. Start eXist by clicking on its app icon in your Dock.
 
-1. A dialog box will open asking if you want to open eXist. Select `Open`.
+1. A dialog window will open asking if you want to open eXist. Select `Open`. (If this dialog doesn't appear, please proceed.)
 
-1. A dialog box will open showing eXist's configuration properties. Select `Save`. When prompted to create the data directory or confirm the location of the data directory, select `Yes`.
+1. A dialog window will open showing eXist's configuration properties. Select `Save`. When prompted to create the data directory or confirm the location of the data directory, select `Yes`. (If this dialog doesn't appear, please proceed.)
 
 1. The eXist splash screen will appear as eXist performs its startup routine. Once the eXist splash screen disappears, a new, blueish, X-shaped icon will appear in your menu bar. This is the eXist menu bar icon. Click this icon and select `Quit` to quit eXist.
 
@@ -100,13 +100,13 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
 1. Start oXygen XML Editor by clicking on its app icon in your Dock.
 
-1. A dialog box will open asking if you want to open oXygen. Select `Open`. 
+1. A dialog window will open asking if you want to open oXygen. Select `Open`. 
 
 1. When prompted, paste in the license key provided to you [during your training](training-checklist).
 
 ## Set up GitHub Desktop
 
-1. Start GitHub Desktop via its application icon in your Dock, select `Open` when prompted, and follow the prompts to set up the program: Select `Sign into GitHub.com` and enter your GitHub.com user account credentials. 
+1. Start GitHub Desktop via its app icon in your Dock, select `Open` when prompted, and follow the prompts to set up the program: Select `Sign into GitHub.com` and enter your GitHub.com user account credentials. 
 
 1. Select `Continue`.
 
@@ -120,11 +120,13 @@ In this step, we will "clone" the hsg-project repository, which contains all of 
 
 1. In Finder, navigate to your `workspace` directory, and notice that `hsg-project` is saved here. Inside the `hsg-project` folder, double-click on the `hsg-project.xpr` file. This will cause oXygen to open and activate the `Project` pane, showing a list of the top level folders in the `hsg-project` folder. You can use this to open any file in our project for editing.
 
-1. In oXygen's menu bar, you will see a button with a green, triangle-shaped icon, which we'll call the "External Tools" icon, and at its right is a tiny, black, triangle-shaped icon (a "disclosure" icon, which indicates that clicking on it will display drop-down menu). Select this disclosure icon to display a drop-down list of common commands for working with hsg-project. Under the section `Setup & maintenance`, select `1. Clone all repositories & resources`. (These commands are also available via the oXygen menu bar: `Tools` > `External Tools`.) This triggers a command to clone all of the data repositories for HSG, including `frus` (for the _Foreign Relations_ series), `pocom` (for Principals & Chiefs), etc. These repositories will all be stored in the `repos` subdirectory of the `hsg-project` directory. In our office, the `Clone all repositories & resources` procedure should take only a couple of minutes; on slower internet connections, this may take 15 minutes or longer. You will know the command completed successfully when you see `BUILD SUCCESSFUL` in the console pane at the bottom of your oXygen window. 
+1. In oXygen's menu bar, you will see a button with a green, triangle-shaped icon, which we'll call the "External Tools" icon, and at its right is a tiny, black, triangle-shaped icon (a "disclosure" icon, which indicates that clicking on it will display drop-down menu). Select this disclosure icon to display a drop-down list of common commands for working with hsg-project. Under the section `Setup & maintenance`, select `1. Apply Mac settings to hsg-project`. (These commands are also available via the oXygen menu bar: `Tools` > `External Tools`.) You will know the command completed successfully when you see `BUILD SUCCESSFUL` in the console pane at the bottom of your oXygen window. 
+
+1. In the External Tools menu, select `2. Clone all repositories & resources`. This triggers a command to clone all of the data repositories for HSG, including `frus` (for the _Foreign Relations_ series), `pocom` (for Principals & Chiefs), etc. These repositories will all be stored in the `repos` subdirectory of the `hsg-project` directory. In our office, the `Clone all repositories & resources` procedure should take only a couple of minutes; on slower internet connections, this may take 15 minutes or longer. 
 
 1. In the Project pane, right-click on the `hsg-project` folder and select `Refresh`. You should now see a `repos` folder. Explore the `repos` directory and notice, for example, `frus` and `pocom`. These are all of the files that make up HSG.
 
-1. Next, continue with the `Setup & maintenance` entries in the External Tools menu, selecting `2. Apply Mac settings to hsg-project` and `3. Apply hsg-project settings to eXist`. (Do not proceed to #4 yet.)
+1. Next, in the External Tools menu, select `3. Apply hsg-project settings to eXist`. (Do not proceed to `4. Deploy all...` yet.)
 
 ## Preview files on your computer
 
@@ -132,7 +134,7 @@ Before publishing files to the public website, you may wish to preview them on y
 
 ### Start eXist
 
-1. Start eXist via its application icon in your Dock. During startup eXist will show a splash screen. Once the splash screen disappears, you can start, stop, and quit eXist and access other eXist utilities via its menu bar entry (a blue "X"-shaped icon). 
+1. Start eXist via its app icon in your Dock. During startup eXist will show a splash screen. Once the splash screen disappears, you can start, stop, and quit eXist and access other eXist utilities via its menu bar entry (a blue "X"-shaped icon). 
 
 ### Deploy all repositories to eXist
 
@@ -180,7 +182,7 @@ Before you can publish your work to HSG the first time, you need to set up the O
 
 [During your training](training-checklist) you will be provided with an OpenVPN Profile file (it has a `.ovpn` file extension). To ensure this file is stored in a safe place, create a folder for it. In Finder, open your `workspace` folder, and use `File` > `New Folder` to create a new folder, called `OpenVPN Profiles`. Drag your OpenVPN Profile file (the `.ovpn` file) into this folder.
 
-1. Start OpenVPN Connect via its application icon in your Dock.
+1. Start OpenVPN Connect via its app icon in your Dock.
 
 1. Select the `X` icon to end the `Onboarding Tour`, select `Agree` when prompted with the Data Collection notice, and select `OK` to dismiss the "Updates" window.
 
@@ -196,7 +198,7 @@ Now, anytime you need to publish to HSG, you can connect to the VPN.
 
 ### Connect to the VPN
 
-1. Start OpenVPN Connect via its application icon in your Dock.
+1. Start OpenVPN Connect via its app icon in your Dock.
 
 1. Select the connect button.
 
@@ -279,10 +281,8 @@ Transmit is a file transfer client that makes it easy to upload many files to eX
     - `Remote Path`: `/exist/webdav/db`
     - `Local Path`: `~/workspace/hsg-project/repos`
 
-### Wrap up
-
 Congratulations! Your HSG Development Environment is now set up!
 
-### Updating from an old setup
+### Updating From An Old Setup
 
 Looking for the directions for updating from an old setup? These directions have moved to their own page: [Update your history.state.gov Development Environment](update).

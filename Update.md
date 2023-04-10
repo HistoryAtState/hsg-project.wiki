@@ -95,7 +95,7 @@ If you publish to history.state.gov, be sure you have completed the relevant ste
 - oXygen's Data Source Explorer
 - Transmit
 
-If any of these methods are not working, contact Joe.
+If any of these methods are not working as expected, contact Joe.
 
 ### Wrap up
 

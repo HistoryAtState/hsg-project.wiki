@@ -99,4 +99,4 @@ If any of these methods are not working as expected, contact Joe.
 
 ## Wrap up
 
-Congratulations! Now you are all up to date!
+Congratulations! Your HSG Development Environment is now up to date!

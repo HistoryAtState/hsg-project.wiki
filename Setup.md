@@ -2,7 +2,7 @@
 
 > **Note:** To update an existing HSG Development Environment, use [these directions](update).
 
-The history.state.gov (HSG) Development Environment requires a modern computer with ample memory and storage and a suite of software. These directions lead you through installing this software, checking out GitHub repositories, and setting up oXygen to access the files in the history.state.gov project. If you need to preview how files will look on the history.state.gov website before you publish them, there are further directions for starting eXist and populating the database, at which point you will have a fully functional copy of the website running on your computer. The directions also describe how to save your work by committing it to our version control system and, once you are ready to publish it, how to upload your work to the website.
+The history.state.gov (HSG) Development Environment requires a modern computer with ample memory and storage and a suite of software. These directions lead you through installing this software, downloading an up-to-date copy of all of our publications and datasets from GitHub.com, and setting up the oXygen XML Editor application to view and edit any of our files. If you need to preview how edited files will look on the history.state.gov website before you publish them, there are further directions for starting the eXist database and installing a fully functional copy of our website on your computer. The directions also describe how to save your work in our version control system and how to publish your work to the website.
 
 ## Requirements
 
@@ -18,19 +18,19 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
 ## Install system updates
 
-1. From the Apple () menu in the top-left corner of your screen, choose `About This Mac`. Select the `Software Update` button and install any available software updates. If you are running a version of macOS lower than 11 (Big Sur), here is the link to the [macOS Big Sur webpage](https://support.apple.com/en-us/HT201475) listing requirements and instructions for upgrading. 
+1. From the Apple () menu in the top-left corner of your screen, choose `About This Mac`. Select the `Software Update` button and install any available software updates. If you are running a version of macOS lower than 11 (Big Sur), Apple's [macOS Big Sur webpage](https://support.apple.com/en-us/HT201475) lists requirements and instructions for upgrading. 
 
 1. Open the App Store (using the Spotlight (🔍) icon in the menu bar, search for `App Store`; or in Finder, select `Go` > `Applications`, and find `App Store` in the list of applications), select the `Updates` tab, and install all available updates. 
 
 ## Prepare your workspace
 
-1. Open Terminal (using the Spotlight (🔍) icon in the menu bar, search for `Terminal`; or in Finder, select `Go` > `Utilities`). Paste the following commands into your Terminal window, one at a time, hitting return after each:
+1. Open Terminal (using the Spotlight (🔍) icon in the menu bar, search for `Terminal`; or in Finder, select `Go` > `Utilities`). Enter (or copy and paste) the following commands into your Terminal window, one at a time, hitting return after each:
 
         mkdir ~/workspace
 
         open ~/
 
-    These commands create a new directory, `workspace`, in your home directory, and open your home directory in the Finder. (You could easily have created this new directory in the Finder too, but performing these steps on the command line primes you for the steps to come.)
+    These commands create a new directory, called `workspace`, in your home directory, and open your home directory in the Finder. (You could easily have created this new directory in the Finder too, but performing these steps on the command line primes you for the steps to come.)
 
 1. We will be storing all files related to our work in this directory and accessing it a lot, so drag the new `workspace` folder from your home directory in the Finder onto that window's Favorites sidebar:
 
@@ -38,7 +38,9 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
     
 ## Install Homebrew
 
-1. Install [Homebrew](https://brew.sh) by copying and pasting this entire command into your Terminal window and hitting return:
+[Homebrew](https://brew.sh) is a free, open-source software [package management system](https://en.wikipedia.org/wiki/Package_manager) that simplifies the installation of software on Macs. We use Homebrew to install all of our applications and related dependencies (i.e., required utilities) and keep them up to date.
+
+1. In Terminal, install Homebrew by copying and pasting this entire command and hitting return:
 
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
@@ -56,53 +58,69 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
 ## Install HSG software dependencies and applications
 
-1. Having installed Homebrew, enter these commands to install eXist, oXygen XML Editor, GitHub Desktop, OpenVPN Connect, as well as the other dependencies:
+1. Having installed Homebrew, enter these commands to install eXist, oXygen XML Editor, GitHub Desktop, OpenVPN Connect, as well as several other dependencies:
 
-        brew tap bell-sw/liberica
+        brew tap homebrew/cask-versions
         
-        brew install liberica-jdk8-full exist-db github openvpn-connect oxygen-xml-editor
+        brew install temurin8 exist-db github openvpn-connect oxygen-xml-editor
 
-        brew install ant git maven node node@10
-
-        npm install -g gulp bower
+        brew install ant git maven
 
         git config --global pull.rebase false
 
-    When prompted, enter the password for your the user account on your Mac. 
+    Whenever prompted, enter the password for your the user account on your Mac. 
 
-1. eXist-db, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect are now installed! To find them, go to Finder, and select `Go > Applications`. 
+1. Install [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS:
 
-1. Drag the eXist-db, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect icons into your Dock so you can always get to them easily. (oXygen's is inside a folder of the same name.)
+        curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 
-1. We need to force eXist to complete one full start up, in order to work around some quirks of eXist and macOS:
-    - Find eXist-db in the Applications folder.
-    - Right-click (or hold down the control key and left-click) on it, and select `Open` from the contextual menu.
-    - A dialog box will open asking if you want to open eXist. Select `Open`.
-    - eXist's dock icon will start bouncing, then stop.
-    - Click on eXist's dock icon again.
-    - A dialog box will open showing eXist's configuration properties. Select `Save`. When prompted to create the data directory or confirm the location of the data directory, select `OK`.
-    - The eXist splash screen will appear as eXist completes its startup routine.
-    - Once the eXist splash screen disappears, click the eXist menu bar icon and select `Quit`.
+1. Close the current Terminal window, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that nvm's settings take effect before the next commands.
 
-## Prepare oXygen
+1. In the new Terminal window, install our required version of Node.JS and two Node.JS-based dependencies
 
-1. Start oXygen XML Editor via its application icon in your Dock and paste in the license key provided to you [during your training](training-checklist) when prompted.
+        nvm install 17.6.0
 
-1. Quit oXygen for now.
+        npm install -g gulp bower
+
+1. eXist-db, oXygen XML Editor, GitHub Desktop, OpenVPN Connect, and all of our dependencies are now installed! To find them, go to Finder, and select `Go > Applications`. 
+
+1. Drag the eXist-db, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect application icons into your Dock so you can always get to them easily. (oXygen XML Editor's app icon is inside a folder of the same name.)
+
+## Set up eXist
+
+1. Start eXist by clicking on its app icon in your Dock.
+
+1. A dialog box will open asking if you want to open eXist. Select `Open`.
+
+1. A dialog box will open showing eXist's configuration properties. Select `Save`. When prompted to create the data directory or confirm the location of the data directory, select `Yes`.
+
+1. The eXist splash screen will appear as eXist performs its startup routine. Once the eXist splash screen disappears, a new, blueish, X-shaped icon will appear in your menu bar. This is the eXist menu bar icon. Click this icon and select `Quit` to quit eXist.
+
+## Set up oXygen
+
+1. Start oXygen XML Editor by clicking on its app icon in your Dock.
+
+1. A dialog box will open asking if you want to open oXygen. Select `Open`. 
+
+1. When prompted, paste in the license key provided to you [during your training](training-checklist).
 
 ## Set up GitHub Desktop
 
-1. Start GitHub Desktop via its application icon in your Dock, and follow the prompts to set up the program: Select `Sign into GitHub.com` and enter your GitHub.com user account credentials. 
+1. Start GitHub Desktop via its application icon in your Dock, select `Open` when prompted, and follow the prompts to set up the program: Select `Sign into GitHub.com` and enter your GitHub.com user account credentials. 
 
 1. Select `Continue`.
 
-## Get hsg-project
+1. Complete the setup wizard, accepting all default values. When completed, you will see a window that says, "Let's get started."
 
-1. To clone the hsg-project repository which contains all of the files needed for working with history.state.gov, click on the `File` menu and select `Clone Repository`. Under GitHub.com, you will see an entry called `HistoryAtState/hsg-project`. Select this, and then select `Clone`. In the `Local Path` field, click on `Choose`, navigate to your `workspace` folder we created in step 1, select `Open`, and finally select `Clone`.
+## Set up hsg-project
+
+In this step, we will "clone" the hsg-project repository, which contains all of the files needed for working with history.state.gov.
+
+1. In GitHub Desktop's "Let's get started" screen, locate the `filter your repositories` field, and type `hsg-project`. You will see an entry called `HistoryAtState/hsg-project`. Select this entry, and then select the `Clone HistoryAtState/hsg-project` button. In the `Local Path` field, click on `Choose`, navigate to your `workspace` folder we created in step 1, and select `Select`, so that the `Local Path` field reads something like `/Users/YOUR_USER_NAME/Documents/GitHub/hsg-project`. Finally, select `Clone`.  
 
 1. In Finder, navigate to your `workspace` directory, and notice that `hsg-project` is saved here. Inside the `hsg-project` folder, double-click on the `hsg-project.xpr` file. This will cause oXygen to open and activate the `Project` pane, showing a list of the top level folders in the `hsg-project` folder. You can use this to open any file in our project for editing.
 
-1. In oXygen's menu bar, you will see a button with a green, triangle-shaped icon, the "External Tools" icon, and at its right is a tiny, black, triangle-shaped icon (a "disclosure" icon, which indicates that clicking on it will display drop-down menu). Select this disclosure icon to display a drop-down list of common commands for working with hsg-project. Under the section `Setup & maintenance`, select `1. Clone all repositories & resources`. (These commands are also available via the oXygen menu bar: `Tools` > `External Tools`.) This triggers a command to clone all of the data repositories for HSG, including `frus` (for the _Foreign Relations_ series), `pocom` (for Principals & Chiefs), etc. These repositories will all be stored in the `repos` subdirectory of the `hsg-project` directory. On our DIN, `Clone all repositories & resources` procedure should take only a couple of minutes; on slower internet connections, this may take 15 minutes or longer. You will know the command completed successfully when you see `BUILD SUCCESSFUL` in the console pane at the bottom of your oXygen window. 
+1. In oXygen's menu bar, you will see a button with a green, triangle-shaped icon, which we'll call the "External Tools" icon, and at its right is a tiny, black, triangle-shaped icon (a "disclosure" icon, which indicates that clicking on it will display drop-down menu). Select this disclosure icon to display a drop-down list of common commands for working with hsg-project. Under the section `Setup & maintenance`, select `1. Clone all repositories & resources`. (These commands are also available via the oXygen menu bar: `Tools` > `External Tools`.) This triggers a command to clone all of the data repositories for HSG, including `frus` (for the _Foreign Relations_ series), `pocom` (for Principals & Chiefs), etc. These repositories will all be stored in the `repos` subdirectory of the `hsg-project` directory. In our office, the `Clone all repositories & resources` procedure should take only a couple of minutes; on slower internet connections, this may take 15 minutes or longer. You will know the command completed successfully when you see `BUILD SUCCESSFUL` in the console pane at the bottom of your oXygen window. 
 
 1. In the Project pane, right-click on the `hsg-project` folder and select `Refresh`. You should now see a `repos` folder. Explore the `repos` directory and notice, for example, `frus` and `pocom`. These are all of the files that make up HSG.
 

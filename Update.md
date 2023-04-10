@@ -87,7 +87,7 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
 1. Now a complete copy of history.state.gov is now running at <http://localhost:8080/exist/apps/hsg-shell/>. 
 
-### Prepare for publishing
+## Prepare for publishing
 
 If you publish to history.state.gov, be sure you have completed the relevant steps in the [Setup](setup) article for:
 
@@ -97,6 +97,6 @@ If you publish to history.state.gov, be sure you have completed the relevant ste
 
 If any of these methods are not working as expected, contact Joe.
 
-### Wrap up
+## Wrap up
 
 Congratulations! Now you are all up to date!

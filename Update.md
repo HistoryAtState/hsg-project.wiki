@@ -58,7 +58,7 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 
-1. Close the current Terminal window, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that nvm's settings take effect before the next commands.
+1. Close the current Terminal window once again, and open a new Terminal window. This is necessary to ensure that nvm's settings take effect before the next commands.
 
 1. In the new Terminal window, install our required version of Node.JS and two Node.JS-based dependencies:
 

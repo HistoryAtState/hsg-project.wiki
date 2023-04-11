@@ -132,7 +132,7 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
 In this step, we will "clone" the hsg-project repository, which contains all of the files needed for working with history.state.gov.
 
-1. In GitHub Desktop's "Let's get started" screen, locate the `filter your repositories` field, and type `hsg-project`. You will see an entry called `HistoryAtState/hsg-project`. Select this entry, and then select the `Clone HistoryAtState/hsg-project` button. In the `Local Path` field, click on `Choose`, navigate to your `workspace` folder we created in step 1, and select `Select`, so that the `Local Path` field reads something like `/Users/YOUR_USER_NAME/Documents/GitHub/hsg-project`. Finally, select `Clone`.  
+1. In GitHub Desktop's "Let's get started" screen, locate the `filter your repositories` field, and type `hsg-project`. You will see an entry called `HistoryAtState/hsg-project`. Select this entry, and then select the `Clone HistoryAtState/hsg-project` button. In the `Local Path` field, click on `Choose`, navigate to your `workspace` folder we created in step 1, and select `Select`, so that the `Local Path` field reads `/Users/YOUR_USER_NAME/workspace/hsg-project` (replacing `YOUR_USER_NAME` with your Mac user account's name). Finally, select `Clone`.  
 
 1. In Finder, navigate to your `workspace` directory, and notice that `hsg-project` is saved here. Inside the `hsg-project` folder, double-click on the `hsg-project.xpr` file. This will cause oXygen to open and activate the `Project` pane, showing a list of the top level folders in the `hsg-project` folder. You can use this to open any file in our project for editing.
 

@@ -38,6 +38,22 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
     If prompted, enter the password for your the user account on your Mac. If any of the applications are already installed, Homebrew will skip them, retaining the existing installation. 
 
+1. Check which default login shell your Mac is running:
+
+        echo $0
+
+    If the response is `-zsh`, then move to the next step. 
+
+    If the answer is `-bash`, then enter this command to change your shell from the "Bash" shell to the "Z shell" (Zsh):
+
+        chsh -s /bin/zsh
+
+1. Ensure the `.zshrc` file exists:
+
+        touch ~/.zshrc
+
+1. Close the current Terminal window, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that the next step runs correctly.
+
 1. Install [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS:
 
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash

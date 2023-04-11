@@ -70,11 +70,27 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
     Whenever prompted, enter the password for your the user account on your Mac. 
 
+1. Check which default login shell your Mac is running:
+
+        echo $0
+
+    If the response is `-zsh`, then move to the next step. 
+
+    If the answer is `-bash`, then enter this command to change your shell from the "Bash" shell to the "Z shell" (Zsh):
+
+        chsh -s /bin/zsh
+
+1. Ensure the `.zshrc` file exists:
+
+        touch ~/.zshrc
+
+1. Close the current Terminal window once again, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that the next step runs correctly.
+
 1. Install [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS:
 
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 
-1. Close the current Terminal window, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that nvm's settings take effect before the next commands.
+1. Close the current Terminal window once again, and open a new Terminal window. This is necessary to ensure that nvm's settings take effect before the next commands.
 
 1. In the new Terminal window, install our required version of Node.JS and two Node.JS-based dependencies:
 

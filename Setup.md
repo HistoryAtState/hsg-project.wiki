@@ -74,11 +74,11 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
 1. Drag the eXist-db, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect application icons into your Dock so you can always get to them easily. (oXygen XML Editor's app icon is inside a folder of the same name.)
 
-1. In preparation for installing [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS, we want to ensure your Mac is using the "Z shell" (Zsh) and not the "Bash" shell. First, ensure the `.zshrc` file exists:
+1. In preparation for installing [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS, we want to ensure your Mac is using the "Z shell" (Zsh) and not the "Bash" shell as its default login shell. First, ensure the `.zshrc` file exists:
 
         touch ~/.zshrc
 
-1. Check which default login shell your Mac is running:
+1. Check which default login shell your Mac is using:
 
         echo $0
 

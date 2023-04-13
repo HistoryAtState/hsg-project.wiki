@@ -46,23 +46,23 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
     Sometimes the problems reported by `brew doctor` are inscrutable. Contact Joe if you are unable to decipher these.
     
+1. In preparation for installing [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS, we want to ensure your Mac is using the "Z shell" (Zsh) and not the "Bash" shell. First, ensure the `.zshrc` file exists:
+
+        touch ~/.zshrc
+
 1. Check which default login shell your Mac is running:
 
         echo $0
 
-    If the response is `-zsh`, then move to the next step. 
+    If the response is `-zsh`, then skip ahead to the next step ("Install nvm..."). 
 
     If the answer is `-bash`, then enter this command to change your shell from the "Bash" shell to the "Z shell" (Zsh):
 
         chsh -s /bin/zsh
 
-1. Ensure the `.zshrc` file exists:
+    Close the current Terminal window, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that the next step runs in the Z shell environment instead.
 
-        touch ~/.zshrc
-
-1. Close the current Terminal window, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that the next step runs correctly.
-
-1. Install [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS, our required version of Node.JS, and two Node.JS-based dependencies:
+1. Install nvm, our required version of Node.JS, and two Node.JS-based dependencies:
 
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 

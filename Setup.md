@@ -70,37 +70,35 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
     Whenever prompted, enter the password for your the user account on your Mac. 
 
+1. eXist-db, oXygen XML Editor, GitHub Desktop, OpenVPN Connect, and all of our dependencies are now installed! To find them, go to Finder, and select `Go > Applications`. 
+
+1. Drag the eXist-db, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect application icons into your Dock so you can always get to them easily. (oXygen XML Editor's app icon is inside a folder of the same name.)
+
+1. In preparation for installing [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS, we want to ensure your Mac is using the "Z shell" (Zsh) and not the "Bash" shell. First, ensure the `.zshrc` file exists:
+
+        touch ~/.zshrc
+
 1. Check which default login shell your Mac is running:
 
         echo $0
 
-    If the response is `-zsh`, then move to the next step. 
+    If the response is `-zsh`, then skip ahead to the next step ("Install nvm..."). 
 
     If the answer is `-bash`, then enter this command to change your shell from the "Bash" shell to the "Z shell" (Zsh):
 
         chsh -s /bin/zsh
 
-1. Ensure the `.zshrc` file exists:
+    Close the current Terminal window, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that the next step runs in the Z shell environment instead.
 
-        touch ~/.zshrc
-
-1. Close the current Terminal window once again, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that the next step runs correctly.
-
-1. Install [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS:
+1. Install nvm, our required version of Node.JS, and two Node.JS-based dependencies:
 
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 
-1. Close the current Terminal window once again, and open a new Terminal window. This is necessary to ensure that nvm's settings take effect before the next commands.
-
-1. In the new Terminal window, install our required version of Node.JS and two Node.JS-based dependencies:
+        source ~/.zshrc
 
         nvm install 17.6.0
 
         npm install -g gulp bower
-
-1. eXist-db, oXygen XML Editor, GitHub Desktop, OpenVPN Connect, and all of our dependencies are now installed! To find them, go to Finder, and select `Go > Applications`. 
-
-1. Drag the eXist-db, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect application icons into your Dock so you can always get to them easily. (oXygen XML Editor's app icon is inside a folder of the same name.)
 
 ## Set up eXist
 

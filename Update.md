@@ -38,6 +38,14 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
     If prompted, enter the password for your the user account on your Mac. If any of the applications are already installed, Homebrew will skip them, retaining the existing installation. 
 
+1. Make sure that the following icons are in your Dock: eXist-db, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect. If any are not there, go to Finder, and select `Go > Applications`, and drag the respective applications' icons into the dock. (It's likely that the icons of updated apps will disappear from your Dock as a result of the command above, due to [a known issue with Homebrew](https://github.com/Homebrew/homebrew-cask/issues/102721).)
+
+1. Run `brew doctor` to check your Homebrew installation, and follow any instructions to resolve problems that it reports. Keep running `brew doctor` until it reports:
+
+    > Your system is ready to brew.
+
+    Sometimes the problems reported by `brew doctor` are inscrutable. Contact Joe if you are unable to decipher these.
+    
 1. Check which default login shell your Mac is running:
 
         echo $0
@@ -54,26 +62,16 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
 1. Close the current Terminal window, and open a new window via Terminal's `Shell` menu > `New Window` > `New Window...`. Opening a new Terminal window is necessary to ensure that the next step runs correctly.
 
-1. Install [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS:
+1. Install [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS, our required version of Node.JS, and two Node.JS-based dependencies:
 
         curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 
-1. Close the current Terminal window once again, and open a new Terminal window. This is necessary to ensure that nvm's settings take effect before the next commands.
-
-1. In the new Terminal window, install our required version of Node.JS and two Node.JS-based dependencies:
+        source ~/.zshrc
 
         nvm install 17.6.0
 
         npm install -g gulp bower
 
-1. Make sure that the following icons are in your Dock: eXist-db, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect. If any are not there, go to Finder, and select `Go > Applications`, and drag the respective applications' icons into the dock. (It's likely that the icons of updated apps will disappear from your Dock as a result of the command above, due to [a known issue with Homebrew](https://github.com/Homebrew/homebrew-cask/issues/102721).)
-
-1. Run `brew doctor` to check your Homebrew installation, and follow any instructions to resolve problems that it reports. Keep running `brew doctor` until it reports:
-
-    > Your system is ready to brew.
-
-    Sometimes the problems reported by `brew doctor` are inscrutable. Contact Joe if you are unable to decipher these.
-    
 ## Set up eXist
 
 1. Start eXist by clicking on its app icon in your Dock.

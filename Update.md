@@ -46,11 +46,11 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
     Sometimes the problems reported by `brew doctor` are inscrutable. Contact Joe if you are unable to decipher these.
     
-1. In preparation for installing [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS, we want to ensure your Mac is using the "Z shell" (Zsh) and not the "Bash" shell. First, ensure the `.zshrc` file exists:
+1. In preparation for installing [nvm](https://github.com/nvm-sh/nvm), a utility for installing and managing versions of Node.JS, we want to ensure your Mac is using the "Z shell" (Zsh) and not the "Bash" shell as its default login shell. First, ensure the `.zshrc` file exists:
 
         touch ~/.zshrc
 
-1. Check which default login shell your Mac is running:
+1. Check which default login shell your Mac is using:
 
         echo $0
 

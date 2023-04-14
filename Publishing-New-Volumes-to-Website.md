@@ -168,8 +168,8 @@ Once in S3 Cache Helper, enter your volume’s ID and select `Submit`. (Whereas 
 
 1. After you press `Submit`, open your localhost in Transmit. (If you haven't configured Transmit, follow the setup directions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#connecting-to-hsg-with-transmit>.) 
 2. Navigate down to `/db/apps/s3/cache/static.history.state.gov.v2/frus`. Under `frus`, you should have a folder with the name of the volume you just submitted. Inside each of the subfolders, you should have a generated resources file. 
-3. To update the cache, leave your localhost open on Transmit and on the other side of the app open `1861.hsg` and navigate to `apps/s3/cache/static.history.state.gov.v2/frus`. 
-4. Move the volume folder from the localhost into the corresponding folder in `1861.hsg`.
+3. To update the cache, leave your localhost open on Transmit and on the other side of the app open `hsg-prod-backend1.hsg` and navigate to `apps/s3/cache/static.history.state.gov.v2/frus`. 
+4. Move the volume folder from the localhost into the corresponding folder in `hsg-prod-backend1.hsg`.
 
 ## 6. Add Subject Tags for the Volume
 

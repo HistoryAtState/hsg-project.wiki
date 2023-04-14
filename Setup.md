@@ -260,9 +260,9 @@ Note: These steps are optional and used for editing files already stored in the 
 
 1. Under `Connections` select `+` to bring up the `Connection` window. Modify the fields as follows: 
 
-    - `Name:` `1861.hsg`
+    - `Name:` `hsg-prod-backend1.hsg`
     - `Data Source:` `WebDAV (S)FTP`
-    - `WebDAV/FTP URL:` `http://1861.hsg/exist/webdav/db`
+    - `WebDAV/FTP URL:` `http://hsg-prod-backend1.hsg:8080/exist/webdav/db`
     - `User` and `Password`: You will be provided with this information [during your training](training-checklist)
 
 1. Select `OK`
@@ -275,10 +275,10 @@ Transmit is a file transfer client that makes it easy to upload many files to eX
 
 1. Modify the fields as follows: 
 
-    - Name: `1861.hsg`
+    - Name: `hsg-prod-backend1.hsg`
     - `Protocol:` `WebDAV`
-    - `Address:` `1861.hsg`
-    - `Port:` `80`
+    - `Address:` `hsg-prod-backend1.hsg`
+    - `Port:` `8080`
     - `User Name` and `Password`: You will be provided with this information [during your training](training-checklist)
     - `Remote Path`: `/exist/webdav/db`
     - `Local Path`: `~/workspace/hsg-project/repos`

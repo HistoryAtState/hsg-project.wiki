@@ -88,14 +88,13 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
 1. A dialog window will open asking if you want to open oXygen. Select `Open`. 
 
-1. From the External Tools toolbar menu (i.e., the green, triangle-shaped icon), select `Pull updates from all repositories`. 
-
-1. From the External Tools toolbar menu, select these, one by one, waiting for them to complete before proceeding:
+1. From the External Tools toolbar menu (i.e., the green, triangle-shaped icon), select these, one by one, waiting for each to complete (i.e. show `BUILD SUCCESSFUL`) before proceeding:
+    - `Pull updates from all repositories`
     - `1. Apply Mac settings to hsg-project`
     - `2. Clone all repositories & resources`
     - `3. Apply hsg-project settings to eXist`
 
-1. If you use eXist to preview website content, then start eXist via its app icon in your Dock. During startup eXist will show a splash screen. Once the splash screen disappears, you can start, stop, and quit eXist and access other eXist utilities via its menu bar entry (a blue "X"-shaped icon). 
+1. If you use eXist to preview website content, then start eXist via its app icon in your Dock. During startup eXist will show a splash screen.
 
 1. To prepare your local eXist database with all of the files needed to run a local copy of HSG, go to the Tools dropdown menu in oXygen and select `4. Deploy all repositories to localhost`. This step takes about 10-15 minutes on our computers. On a remote computer, this step could take as long as 40 minutes, depending on your computer's hardware.
 

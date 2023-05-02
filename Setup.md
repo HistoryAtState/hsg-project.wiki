@@ -102,7 +102,13 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
 ## Set up eXist
 
-1. Start eXist by clicking on its app icon in your Dock.
+> Note for users of Apple Silicon (M1, M2)-based Macs: Use the following Terminal command to start eXist: 
+>
+>         /Applications/eXist-db.app/Contents/Resources/bin/startup.sh
+>
+> To quit eXist, type Control-C into the Terminal window.
+
+1. Start eXist by clicking on its app icon in your Dock. 
 
 1. A dialog window will open asking if you want to open eXist. Select `Open`. (If this dialog doesn't appear, please proceed.)
 

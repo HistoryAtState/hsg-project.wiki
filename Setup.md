@@ -96,7 +96,7 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
         source ~/.zshrc
 
-        nvm install 17.6.0
+        nvm install 14.19.3
 
         npm install -g gulp bower
 

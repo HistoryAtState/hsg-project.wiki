@@ -68,7 +68,7 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
         source ~/.zshrc
 
-        nvm install 17.6.0
+        nvm install 14.19.3
 
         npm install -g gulp bower
 

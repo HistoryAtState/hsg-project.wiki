@@ -277,7 +277,7 @@ Note: These steps are optional and used for editing files already stored in the 
 
 Transmit is a file transfer client that makes it easy to upload many files to eXist or perform other batch file processes. You will be provided with this software [during your training](training-checklist). 
 
-1. Select `Favorites` > `Add to Favorites...`
+1. Select `Servers` > `Add New Server`
 
 1. Modify the fields as follows: 
 

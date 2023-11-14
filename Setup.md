@@ -18,7 +18,7 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 
 ## Install system updates
 
-1. From the Apple () menu in the top-left corner of your screen, choose `About This Mac`. Select the `Software Update` button and install any available software updates. If you are running a version of macOS lower than 11 (Big Sur), Apple's [macOS Big Sur webpage](https://support.apple.com/en-us/HT201475) lists requirements and instructions for upgrading. 
+1. From the Apple menu  in the top-left corner of your screen, choose `System Settings`. Click `General` in the sidebar, then click `Software Update` on the right. Or in earlier versions of macOS, choose Apple menu  > `System Preferences`, then click `Software Update`.
 
 1. Open the App Store (using the Spotlight (🔍) icon in the menu bar, search for `App Store`; or in Finder, select `Go` > `Applications`, and find `App Store` in the list of applications), select the `Updates` tab, and install all available updates. 
 

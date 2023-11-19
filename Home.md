@@ -19,7 +19,6 @@ Welcome to the hsg-project wiki!  This wiki will walk you through how to set up,
 
 * [Training checklist](training-checklist): A checklist for trainers and trainees
 * [Bookmarklets](bookmarklets): For your browser's bookmarks bar, to quickly switch between preview and live site
-* [Homebrew](homebrew): Information on our use of Homebrew and apps available via Homebrew
 * [Converting files to XML](converting-files-to-xml): How to convert Word, PDF, and other Office files to XML
 * [VSFS](vsfs): Getting VSFS students set up to contribute with GitHub
 * [Troubleshooting](troubleshooting): Fixes to common problems

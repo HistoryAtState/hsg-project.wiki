@@ -1,4 +1,4 @@
-NOTE: These steps assume that you have already received a final PDF for the volume that you have cropped, renamed according to FRUS file naming conventions, and uploaded to S3.  
+NOTE: These steps assume that you have already received a final PDF for the volume that you have cropped and renamed according to FRUS file naming conventions.  
 
 ##  1. Edit Volume Metadata
 
@@ -51,18 +51,18 @@ When you receive the final XML for your volume, you will largely follow the same
 
 ## 4. Generate TIFFs, PNGs, and eBooks
 
-NOTE: In order to make TIFFs and PNGs, you need to already have Homebrew, Ghostscript, Imagemagick, and ExifTool installed. If you have already installed these dependencies, skip the steps below. 
+NOTE: In order to make TIFFs and PNGs, you need to already have Homebrew, Ghostscript, Imagemagick, ExifTool, and Kindle installed. If you have already installed these dependencies, skip the steps below. 
 
-### 4a. INSTALL HOMEBREW, GHOSTSCRIPT, IMAGEMAGICK, EXIFTOOL
+### 4a. INSTALL HOMEBREW, GHOSTSCRIPT, IMAGEMAGICK, EXIFTOOL, KINDLE
 
 1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#installing-dependencies>, specifically, numbers 3 and 4.
-2. In Terminal, enter `brew install imagemagick` to install Imagemagick
+2. In Terminal, enter `brew install imagemagick` to install Imagemagick.
 3. Then, enter `brew install gs` to install Ghostscript. 
-4. Finally, enter `brew install exiftool` to install the ExifTool utility
+4. Finally, enter `brew install exiftool` to install the ExifTool utility.
 
 ### 4b. CREATE TIFFS AND PNGS
 
-If you have the final pdf of the volume, you can make TIFFs and PNGs while you wait for the final XML. To do this you will need to:
+If you have the final PDF of the volume, you can make TIFFs and PNGs while you wait for the final XML. To do this you will need to:
 
 1. Create a new folder on your desktop, say, `frus-temp`, and place the final PDF in the folder, ensuring that you have renamed it according to our FRUS file naming conventions to match the volume's ID. 
 2. Go to Spotlight in the upper-right hand corner of your Mac and search for “Terminal”. Open Terminal. 
@@ -75,41 +75,47 @@ If you have the final pdf of the volume, you can make TIFFs and PNGs while you w
 
        for folder in $(find * -maxdepth 0 -type d ); do gs -dBATCH -dNOPAUSE -q -sDEVICE=tiffg4 -dUseCropBox -r600 "-sOutputFile=$folder/tiff/%04d.tif" "$folder/pdf/$folder.pdf"; done
 
-    This splits the pdf into tiffs, placing the tiffs in the “tiff” folder.
+    This splits the PDF into TIFFs, placing the TIFFs in the “tiff” folder.
 
        for folder in $(find * -maxdepth 0 -type d ); do mogrify -path "$folder/medium" -format png -density 72 "$folder/tiff/*.tif"; mogrify -resize 'x800' "$folder/medium/*.png"; done
 
-    This transforms the tiffs into screen resolution pngs that are in the “medium” folder. 
+    This transforms the TIFFs into screen resolution PNGs that are in the “medium” folder. 
 
     This step takes significantly longer to complete so be sure that the process is done running before you proceed.
 
 5. Run the following to save metadata about the image's size:
 
-        exiftool -X -r -IFD0:ImageWidth -IFD0:ImageHeight **/*.tif > tiff-exif.xml; exiftool -X -r -PNG:ImageWidth -PNG:ImageHeight **/*.png > medium-exif.xml
+        exiftool -X -r -IFD0:ImageWidth -IFD0:ImageHeight -PNG:ImageWidth -PNG:ImageHeight * > exif.xml
 
-6. Finally, upload the upload the parent folder with the 3 subfolders (medium, pdf, and tiff) and 2 XML files (tiff-exif.xml and medium-exif.xml) to S3 in the directory `static.history.state.gov.v2/frus` 
+6. Finally, upload these files to S3 with the hsg-publish application:
+  - Visit hsg-publish at http://hsg-prod-backend1.hsg:8080/exist/apps/hsg-publish.
+  - Select `Upload files to S3`.
+  - Select your volume.
+  - Select the "Choose Files" button for each category of files: PDF, PNG, TIFF, and Miscellaneous (for `exif.xml`).
+  - If you upload any wrong files by mistake, email Joe and ask him to delete them for you.
 
 ---
 
-**Have you installed Calibre?**
+**Have you installed Calibre and Kindle?**
 
 - [ ] If YES, skip step 4c proceed to **[step 4d](#4d-create-ebooks)**.
 
-- [ ] If NO, proceed to **[step 4c](#4c-install-calibre)**.
+- [ ] If NO, proceed to **[step 4c](#4c-install-calibre-and-kindle)**.
 
 ---
 
-### 4c. INSTALL CALIBRE
+### 4c. INSTALL CALIBRE AND KINDLE
 
 1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#installing-dependencies>, specifically, numbers 3 and 4.
 2. In Terminal, enter `brew install calibre` to install Calibre
+3. Enter `brew install kindle` to install the Amazon Kindle application.
 
 ### 4d. CREATE EBOOKS
 
 Once you have the final XML for the volume and have reviewed it thoroughly, you are ready to make eBooks.
 
 1. In order to create eBooks, you will need to first open the volume XML and bibliography XML files in oXygen. (These files should be found in `hsg-project/repos/frus/volumes` and `hsg-project/repos/frus/bibliography` respectively.) 
-2. Using the external tools menu in oXygenXML, upload both of these files to localhost so that the latest copy is available to eXist: `Upload current file to localhost`
+2. Using the external tools menu in oXygen, upload both of these files to localhost so that the latest copy is available to eXist: `Upload current file to localhost`
 3. Navigate to the Release app at <http://localhost:8080/exist/apps/release/>
 4. In the Release app, click `eBook Batch Helper`.
   - Enter the volume ID(s) in the "Volume IDs" input box (e.g. `frus1977-80v12`).
@@ -117,7 +123,7 @@ Once you have the final XML for the volume and have reviewed it thoroughly, you 
   - Click `Generate eBooks`. 
 5. In your Downloads folder, you will see a folder entitled “frus-ebooks-[date]” with subfolders “epub” “mobi” and “mobi-bound”. 
   - If you see at the bottom of the eBook Batch Helper that the eBook batch conversion has successfully completed, open the “epub” subfolder in your Downloads folder. 
-6. In the folder, you should see a .epub file named with the volume’s frus-id. Open this file and review it in **iBooks**.
+6. In the "epub" subfolder, you should see a .epub file named with the volume’s frus-id. Open this file and review it in Apple's **Books** application.
   - Verify the file is properly formatted:
     * Check the table of contents
     * Click the hyperlinks for random documents
@@ -126,18 +132,7 @@ Once you have the final XML for the volume and have reviewed it thoroughly, you 
     * Check tables
     * Check any images
     * etc.
-7. If the .epub file is appropriately formatted, upload this file to:
-  - the volume’s folder in S3, and 
-  - in a new subfolder entitled “ebook”
-8. After you have uploaded the .epub of the volume, open the “mobi-bound” subfolder in your Downloads. 
-  - You will notice that there is another .epub in this folder that has the same name as the file you just uploaded to S3.
-    * NOTE: It is very important that when you are converting this file to a .mobi using Calibre that you use the file in the “mobi-bound” subfolder. If you accidentally use the .epub file in the “epub” subfolder to generate the .mobi, you will notice that all lists in the volume are incorrectly formatted as bulleted lists in the .mobi and you will have to reconvert using the mobi-bound epub. 
-9. Open Calibre and drag and drop the mobi-bound epub file into the app. 
-  * It should appear as item number 1 in the center console. 
-10. Right click on the volume title and click `Convert Books` -> `Convert Individually`.
-11. In the new dialog box that pops up, change `Output format` in the upper right-hand corner of the box from “EPUB” to “MOBI”. Click `OK`. 
-12. When Calibre has finished the conversion, you will find the .mobi in Calibre Library in a subfolder that has the volume’s full name. Rename the .mobi according to our file naming protocol and open it using Kindle for Mac. 
-13. Review the .mobi as you did the epub:
+7. In the "mobi" subfolder, you should see a .mobi file named with the volume’s frus-id. Open this file and review it in **Kindle**. Review the Mobi as you did the EPUB:
   - Verify the file is properly formatted:
     * Check the table of contents.
     * Click the hyperlinks for random documents.
@@ -146,30 +141,25 @@ Once you have the final XML for the volume and have reviewed it thoroughly, you 
     * Check tables
     * Check any images
     * etc.
-14. When you have completed the review of the .mobi file, upload it to S3 in the same directory as the .epub you uploaded above. 
+8. When you have completed the review of the .epub and .mobi file, upload them to S3 with the hsg-publish application: 
+  - Visit hsg-publish at http://hsg-prod-backend1.hsg:8080/exist/apps/hsg-publish
+  - Select `Upload files to S3`
+  - Select your volume
+  - Select the "Choose Files" button for each category of files: EPUB and Mobi.
+  - If you upload any wrong files by mistake, email Joe and ask him to delete them for you.
 
-As with the .pdf, in order to ensure that a link to both eBooks appears on the volume landing page, you will need to update the volume’s cache. Proceed to **[step 5](#5-update-volume-cache)**.  
+In order to ensure that links to the PDFs and ebooks appears on the volume's landing page and the ebooks page on hsg, you will need to use hsg-publish. Proceed to **[step 5](#5-update-volume-cache)**.  
 
 ## 5. Update Volume Cache
 
-We are still able to use S3 Cache Helper, but there are several steps that we have to do differently to update the cache. 
+In earlier steps, we uploaded PDFs, etc. to S3 using hsg-publish. Uploading these assets to S3 alone will not cause the assets to appear on hsg—e.g., on the volume's landing page or the ebooks page. To appear on hsg, hsg has to “cache,” or store, some basic information about these resources (i.e., their name, size, and last modified date). When you're ready to publish a volume so its links appear on hsg:
 
-You can find S3 Cache helper in the Release app at <http://localhost:8080/exist/apps/release>. 
+1. Visit hsg-publish at http://hsg-prod-backend1.hsg:8080/exist/apps/hsg-publish
+2. Select `Browse HSG cache`
+3. Select your volume
+4. Select `Refresh the cache`
 
-If the menu on this page says, "S3 app isn't configured yet," you will need to follow these steps: 
-
-1. Open oXygen and navigate to `hsg-project/repos/s3/modules` and open the file `aws_config_tmpl.xqm`
-2. Create a copy of this file in the same directory by selecting `File > Save As`, and entering `aws_config.xqm` as the filename.
-3. Enter the Access Key and Secret Key between the single quotes (`''`) in the file, and save the file.
-4. Upload the file to localhost. 
-5. Go back to the Release app and click Refresh. The message about the S3 app not being configured should be gone. You can now enter the S3 Cache Helper. 
-
-Once in S3 Cache Helper, enter your volume’s ID and select `Submit`. (Whereas before, this automatically updated the cache for us, there are a few extra steps that we have to do in the new workflow.)
-
-1. After you press `Submit`, open your localhost in Transmit. (If you haven't configured Transmit, follow the setup directions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#connecting-to-hsg-with-transmit>.) 
-2. Navigate down to `/db/apps/s3/cache/static.history.state.gov.v2/frus`. Under `frus`, you should have a folder with the name of the volume you just submitted. Inside each of the subfolders, you should have a generated resources file. 
-3. To update the cache, leave your localhost open on Transmit and on the other side of the app open `hsg-prod-backend1.hsg` and navigate to `apps/s3/cache/static.history.state.gov.v2/frus`. 
-4. Move the volume folder from the localhost into the corresponding folder in `hsg-prod-backend1.hsg`.
+Now, when you visit the volume's landing page or the ebooks page, the links to the volume's PDF and ebooks will appear.
 
 ## 6. Add Subject Tags for the Volume
 

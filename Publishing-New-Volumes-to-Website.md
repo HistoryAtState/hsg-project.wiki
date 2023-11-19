@@ -3,7 +3,7 @@ NOTE: These steps assume that you have already received a final PDF for the volu
 ##  1. Edit Volume Metadata
 
 In order to be able to create the shell file, you must first edit the metadata file for the volume and upload it to the localhost. 
-	
+
 Open the volume’s corresponding volume XML file in `hsg-project/repos/frus/bibliography` and copy and paste the first two paragraphs of the press release in `<summary>`. Since this file is not coded in TEI XML, when you tag paragraphs and text styling you will need to add the TEI prefix and namespace to each tag (ex. `<tei:p xmlns:tei="http://www.tei-c.org/ns/1.0"> and <tei:hi rend="italic">`). You also need to provide any missing information in the file (ISBN, General Editor, publication date, etc.) and correct information already there. 
 
 In order to view the volume metadata and shell file locally, you will need to change the volume’s `<publication-status>` to “published” and upload the file and the shell file you will create in step 2 to localhost. Here you can make corrections to the file and re-upload to localhost to view your corrections. Neither of these files should be uploaded to hsg, however, until you have completed all of the steps below and are ready to publish the volume. 
@@ -96,19 +96,18 @@ If you have the final PDF of the volume, you can make TIFFs and PNGs while you w
 
 ---
 
-**Have you installed Calibre and Kindle?**
+**Have you installed Calibre, Kindle, and Parallel?**
 
 - [ ] If YES, skip step 4c proceed to **[step 4d](#4d-create-ebooks)**.
 
-- [ ] If NO, proceed to **[step 4c](#4c-install-calibre-and-kindle)**.
+- [ ] If NO, proceed to **[step 4c](#4c-install-calibre-kindle-and-parallel)**.
 
 ---
 
-### 4c. INSTALL CALIBRE AND KINDLE
+### 4c. INSTALL CALIBRE, PARALLEL, AND KINDLE
 
 1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#installing-dependencies>, specifically, numbers 3 and 4.
-2. In Terminal, enter `brew install calibre` to install Calibre
-3. Enter `brew install kindle` to install the Amazon Kindle application.
+2. In Terminal, enter `brew install calibre kindle parallel`
 
 ### 4d. CREATE EBOOKS
 

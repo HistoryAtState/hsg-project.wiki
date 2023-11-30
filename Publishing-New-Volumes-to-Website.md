@@ -91,7 +91,8 @@ If you have the final PDF of the volume, you can make TIFFs and PNGs while you w
   - Visit hsg-publish at http://hsg-prod-backend1.hsg:8080/exist/apps/hsg-publish.
   - Select `Upload files to S3`.
   - Select your volume.
-  - Select the "Choose Files" button for each category of files: PDF, PNG, TIFF, and Miscellaneous (for `exif.xml`).
+  - Select the `Choose Files` button for each category of files: PDF, PNG, TIFF, and Miscellaneous (for `exif.xml`).
+  - Select the `Upload` button.
   - If you upload any wrong files by mistake, email Joe and ask him to delete them for you.
 
 ---
@@ -142,9 +143,10 @@ Once you have the final XML for the volume and have reviewed it thoroughly, you 
     * etc.
 8. When you have completed the review of the .epub and .mobi file, upload them to S3 with the hsg-publish application: 
   - Visit hsg-publish at http://hsg-prod-backend1.hsg:8080/exist/apps/hsg-publish
-  - Select `Upload files to S3`
-  - Select your volume
-  - Select the "Choose Files" button for each category of files: EPUB and Mobi.
+  - Select `Upload files to S3`.
+  - Select your volume.
+  - Select the `Choose Files` button for each category of files: EPUB and Mobi.
+  - Select the `Upload` button.
   - If you upload any wrong files by mistake, email Joe and ask him to delete them for you.
 
 In order to ensure that links to the PDFs and ebooks appears on the volume's landing page and the ebooks page on hsg, you will need to use hsg-publish. Proceed to **[step 5](#5-update-volume-cache)**.  

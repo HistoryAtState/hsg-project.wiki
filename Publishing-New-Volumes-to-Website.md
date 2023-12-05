@@ -60,7 +60,9 @@ NOTE: In order to make TIFFs and PNGs, you need to already have Homebrew, Ghosts
 3. Then, enter `brew install gs` to install Ghostscript. 
 4. Finally, enter `brew install exiftool` to install the ExifTool utility.
 
-### 4b. CREATE TIFFS AND PNGS
+### 4b. CREATE TIFFS, PNGS, and EXIF.XML
+
+Before proceeding, be sure you have installed Ghostscript and Imagemagick as described in the previous step.
 
 If you have the final PDF of the volume, you can make TIFFs and PNGs while you wait for the final XML. To do this you will need to:
 
@@ -83,7 +85,7 @@ If you have the final PDF of the volume, you can make TIFFs and PNGs while you w
 
     This step takes significantly longer to complete so be sure that the process is done running before you proceed.
 
-5. Run the following to save metadata about the image's size:
+5. Run the following to save metadata about the image's size (be sure you've installed the exiftool tool as described above):
 
         exiftool -X -r -IFD0:ImageWidth -IFD0:ImageHeight -PNG:ImageWidth -PNG:ImageHeight * > exif.xml
 

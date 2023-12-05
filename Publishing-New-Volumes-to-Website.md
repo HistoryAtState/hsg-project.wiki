@@ -1,8 +1,8 @@
-NOTE: These steps assume that you have already received a final PDF for the volume that you have cropped and renamed according to FRUS file naming conventions.  
+NOTE: These steps assume that you have already received a final PDF for the volume that you have cropped and renamed according to FRUS file naming conventions. They also assume that you have an up-to-date history.state.gov Development Environment on your computer. See <https://github.com/HistoryAtState/hsg-project/wiki/setup>. Also, particular steps of the publishing process will require installing additional software packages, and the directions for those steps will lead you through the installation of these software packages as needed. 
 
 ##  1. Edit Volume Metadata
 
-In order to be able to create the shell file, you must first edit the metadata file for the volume and upload it to the localhost. 
+In order to be able to create the shell file, you must first edit the metadata file for the volume and upload it to localhost. 
 
 Open the volume’s corresponding volume XML file in `hsg-project/repos/frus/bibliography` and copy and paste the first two paragraphs of the press release in `<summary>`. Since this file is not coded in TEI XML, when you tag paragraphs and text styling you will need to add the TEI prefix and namespace to each tag (ex. `<tei:p xmlns:tei="http://www.tei-c.org/ns/1.0"> and <tei:hi rend="italic">`). You also need to provide any missing information in the file (ISBN, General Editor, publication date, etc.) and correct information already there. 
 
@@ -49,27 +49,25 @@ When you receive the final XML for your volume, you will largely follow the same
 
 ---
 
-## 4. Generate TIFFs, PNGs, and eBooks
+## 4. Generate TIFFs, PNGs, eBooks, and Metadata
 
-NOTE: In order to make TIFFs and PNGs, you need to already have Homebrew, Ghostscript, Imagemagick, ExifTool, and Kindle installed. If you have already installed these dependencies, skip the steps below. 
+NOTE: In order to generate TIFFs and PNGs you need several software packages: Ghostscript, Imagemagick, and ExifTool. If you have already installed these dependencies, skip the following step. 
 
-### 4a. INSTALL HOMEBREW, GHOSTSCRIPT, IMAGEMAGICK, EXIFTOOL, KINDLE
+### 4a. INSTALL GHOSTSCRIPT, IMAGEMAGICK, and EXIFTOOL
 
-1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#install-hsg-software-dependencies-and-applications>, specifically, numbers 3 and 4.
-2. In Terminal, enter `brew install imagemagick` to install Imagemagick.
-3. Then, enter `brew install gs` to install Ghostscript. 
-4. Finally, enter `brew install exiftool` to install the ExifTool utility.
+1. In Terminal, enter `brew install imagemagick` to install Imagemagick.
+2. Then, enter `brew install gs` to install Ghostscript. 
+3. Finally, enter `brew install exiftool` to install the ExifTool utility.
 
 ### 4b. CREATE TIFFS, PNGS, and EXIF.XML
 
-Before proceeding, be sure you have installed Ghostscript and Imagemagick as described in the previous step.
+Before proceeding, be sure you have installed Ghostscript, Imagemagick, and Exiftool as described in the previous step.
 
 If you have the final PDF of the volume, you can make TIFFs and PNGs while you wait for the final XML. To do this you will need to:
 
 1. Create a new folder on your desktop, say, `frus-temp`, and place the final PDF in the folder, ensuring that you have renamed it according to our FRUS file naming conventions to match the volume's ID. 
 2. Go to Spotlight in the upper-right hand corner of your Mac and search for “Terminal”. Open Terminal. 
-3. Update Homebrew by entering `brew update && brew upgrade`
-4. Type `cd ` (followed by a space), then drag and drop the folder you created in step 1 onto the Terminal window, which fills in the complete path to this directory. (The result will be a command in your Terminal that looks something like `cd /Users/joe/Desktop/frus-temp`.) Then paste this entire line into Terminal (note: you'll probably need to scroll to get the entire line's worth of text):
+3. Type `cd ` (followed by a space), then drag and drop the folder you created in step 1 onto the Terminal window, which fills in the complete path to this directory. (The result will be a command in your Terminal that looks something like `cd /Users/joe/Desktop/frus-temp`.) Then paste this entire line into Terminal (note: you'll probably need to scroll to get the entire line's worth of text):
 
        for file in *.pdf; do FOLDER=`basename -s .pdf $file`; mkdir $FOLDER; cd $FOLDER; mkdir tiff; mkdir medium; mkdir pdf; cd ..; mv $file "$FOLDER/pdf/"; done
 
@@ -85,11 +83,11 @@ If you have the final PDF of the volume, you can make TIFFs and PNGs while you w
 
     This step takes significantly longer to complete so be sure that the process is done running before you proceed.
 
-5. Run the following to save metadata about the image's size (be sure you've installed the exiftool tool as described above):
+4. Run the following command to save metadata about the images' sizes (be sure you've installed the exiftool tool as described above):
 
         exiftool -X -r -IFD0:ImageWidth -IFD0:ImageHeight -PNG:ImageWidth -PNG:ImageHeight * > exif.xml
 
-6. Finally, upload these files to S3 with the hsg-publish application:
+5. Finally, upload these files to S3 with the hsg-publish application:
   - Visit hsg-publish at http://hsg-prod-backend1.hsg:8080/exist/apps/hsg-publish.
   - Select `Upload files to S3`.
   - Select your volume.
@@ -107,14 +105,17 @@ If you have the final PDF of the volume, you can make TIFFs and PNGs while you w
 
 ---
 
-### 4c. INSTALL CALIBRE, PARALLEL, AND KINDLE
+### 4c. INSTALL PARALLEL, CALIBRE, AND KINDLE
 
-1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#install-hsg-software-dependencies-and-applications>, specifically, numbers 3 and 4.
-2. In Terminal, enter `brew install calibre kindle parallel`
+You need several software packages to generate ebooks: Parallel, Calibre, and Kindle. 
+
+1. In Terminal, enter `brew install parallel` to install Parallel.
+2. Then, enter `brew install calibre` to install Calibre.
+3. Finally, enter `brew install kindle` to install Kindle.
 
 ### 4d. CREATE EBOOKS
 
-Once you have the final XML for the volume and have reviewed it thoroughly, you are ready to make eBooks.
+Once you have the final XML for the volume and have reviewed it thoroughly, you are ready to make ebooks. 
 
 1. In order to create eBooks, you will need to first open the volume XML and bibliography XML files in oXygen. (These files should be found in `hsg-project/repos/frus/volumes` and `hsg-project/repos/frus/bibliography` respectively.) 
 2. Using the external tools menu in oXygen, upload both of these files to localhost so that the latest copy is available to eXist: `Upload current file to localhost`

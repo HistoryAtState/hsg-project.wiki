@@ -55,7 +55,7 @@ NOTE: In order to make TIFFs and PNGs, you need to already have Homebrew, Ghosts
 
 ### 4a. INSTALL HOMEBREW, GHOSTSCRIPT, IMAGEMAGICK, EXIFTOOL, KINDLE
 
-1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#installing-dependencies>, specifically, numbers 3 and 4.
+1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#install-hsg-software-dependencies-and-applications>, specifically, numbers 3 and 4.
 2. In Terminal, enter `brew install imagemagick` to install Imagemagick.
 3. Then, enter `brew install gs` to install Ghostscript. 
 4. Finally, enter `brew install exiftool` to install the ExifTool utility.
@@ -107,7 +107,7 @@ If you have the final PDF of the volume, you can make TIFFs and PNGs while you w
 
 ### 4c. INSTALL CALIBRE, PARALLEL, AND KINDLE
 
-1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#installing-dependencies>, specifically, numbers 3 and 4.
+1. Follow the instructions at <https://github.com/HistoryAtState/hsg-project/wiki/Setup#install-hsg-software-dependencies-and-applications>, specifically, numbers 3 and 4.
 2. In Terminal, enter `brew install calibre kindle parallel`
 
 ### 4d. CREATE EBOOKS

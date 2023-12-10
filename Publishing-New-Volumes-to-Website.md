@@ -51,17 +51,16 @@ When you receive the final XML for your volume, you will largely follow the same
 
 ## 4. Generate TIFFs, PNGs, eBooks, and Metadata
 
-NOTE: In order to generate TIFFs and PNGs you need several software packages: Ghostscript, Imagemagick, and ExifTool. If you have already installed these dependencies, skip the following step. 
+NOTE: In order to generate TIFFs and PNGs you need several software packages: Imagemagick and ExifTool. If you have already installed these dependencies, skip the following step. 
 
-### 4a. INSTALL GHOSTSCRIPT, IMAGEMAGICK, and EXIFTOOL
+### 4a. INSTALL IMAGEMAGICK and EXIFTOOL
 
 1. In Terminal, enter `brew install imagemagick` to install Imagemagick.
-2. Then, enter `brew install gs` to install Ghostscript. 
-3. Finally, enter `brew install exiftool` to install the ExifTool utility.
+2. Finally, enter `brew install exiftool` to install the ExifTool utility.
 
 ### 4b. CREATE TIFFS, PNGS, and EXIF.XML
 
-Before proceeding, be sure you have installed Ghostscript, Imagemagick, and Exiftool as described in the previous step.
+Before proceeding, be sure you have installed Imagemagick and Exiftool as described in the previous step.
 
 If you have the final PDF of the volume, you can make TIFFs and PNGs while you wait for the final XML. To do this you will need to:
 

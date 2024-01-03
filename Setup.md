@@ -148,6 +148,32 @@ In this step, we will "clone" the hsg-project repository, which contains all of 
 
 1. Next, in the External Tools menu, select `3. Apply hsg-project settings to eXist`. (Do not proceed to `4. Deploy all...` yet.)
 
+## Set up OpenVPN Connect
+
+To prepare your computer to be able to preview your work or publish it to HSG, you need to first set up the OpenVPN Connect application to connect to the HSG Virtual Private Network (VPN). This allows you to access our cloud infrastructure for HSG. 
+
+[During your training](training-checklist) you will be provided with an OpenVPN Profile file (it has a `.ovpn` file extension). To ensure this file is stored in a safe place, create a folder for it. In Finder, open your `workspace` folder, and use `File` > `New Folder` to create a new folder, called `OpenVPN Profiles`. Drag your OpenVPN Profile file (the `.ovpn` file) into this folder.
+
+1. Start OpenVPN Connect via its app icon in your Dock.
+
+1. Select the `X` icon to end the `Onboarding Tour`, select `Agree` when prompted with the Data Collection notice, and select `OK` to dismiss the "Updates" window.
+
+1. On the `Import Profile` window, select the `File` tab.
+
+1. Select the `Browse` button and navigate to the OpenVPN Profile file in your `workspace` folder.
+
+1. Select the `Add` button at the top-right corner of the window.
+
+1. Toggle the connect/disconnect button to confirm you are able to connect. With the connection active, try opening <http://hsg-prod-backend1.hsg> in your browser. Now disconnect.
+
+Now, anytime you need to publish to HSG, you can connect to the VPN.
+
+### Connect to the VPN
+
+1. Start OpenVPN Connect via its app icon in your Dock.
+
+1. Select the connect button.
+
 ## Preview files on your computer
 
 Before publishing files to the public website, you may wish to preview them on your local system. This helps ensure that your edits have the desired effect and reduces the likelihood of unforeseen problems when publishing the files.
@@ -195,32 +221,6 @@ With the document open in oXygen, select the `Format and Indent` toolbar button 
 1. As soon as you make a commit, the `Fetch Origin` toolbar button will become `Push Origin`, meaning that you have at least one local commit that have not yet been pushed to GitHub's servers. 
 
 1. Once you've made all of your commits, select `Push Origin` to push your changes to GitHub. (The `Push Origin` button will now return to `Fetch Origin`, and you will receive an email confirmation of your commit from the hsg-commits mailing list.)
-
-### Set up OpenVPN Connect
-
-Before you can publish your work to HSG the first time, you need to set up the OpenVPN Connect application to connect to the HSG Virtual Private Network (VPN). This allows you to access the production eXist server for publishing to HSG. 
-
-[During your training](training-checklist) you will be provided with an OpenVPN Profile file (it has a `.ovpn` file extension). To ensure this file is stored in a safe place, create a folder for it. In Finder, open your `workspace` folder, and use `File` > `New Folder` to create a new folder, called `OpenVPN Profiles`. Drag your OpenVPN Profile file (the `.ovpn` file) into this folder.
-
-1. Start OpenVPN Connect via its app icon in your Dock.
-
-1. Select the `X` icon to end the `Onboarding Tour`, select `Agree` when prompted with the Data Collection notice, and select `OK` to dismiss the "Updates" window.
-
-1. On the `Import Profile` window, select the `File` tab.
-
-1. Select the `Browse` button and navigate to the OpenVPN Profile file in your `workspace` folder.
-
-1. Select the `Add` button at the top-right corner of the window.
-
-1. Toggle the connect/disconnect button to confirm you are able to connect. With the connection active, try opening <http://1861.hsg> in your browser. Now disconnect.
-
-Now, anytime you need to publish to HSG, you can connect to the VPN.
-
-### Connect to the VPN
-
-1. Start OpenVPN Connect via its app icon in your Dock.
-
-1. Select the connect button.
 
 ### Publish your work to HSG
 

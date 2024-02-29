@@ -101,9 +101,11 @@ Instead of starting eXist via a Dock icon, we will now use Docker Desktop, a uti
 
 ## Set up eXist
 
-1. As soon as you start the `hsg-project-1.0` container in Docker Desktop, eXist is ready, and a full copy of history.state.gov is now running at <http://localhost:8080/exist/apps/hsg-shell/>. 
+As soon as you start the `hsg-project-1.0` container in Docker Desktop, eXist is ready, with a full copy of history.state.gov running at <http://localhost:8080/exist/apps/hsg-shell/>! 
 
-1. However, the version of HSG included in the `hsg-project-1.0` Docker image is not updated automatically with the latest commits to GitHub, so to prepare eXist for you to deploy updated versions of applications, you need to install one package manually. To do this, go to  the login screen for eXist's Dashboard app at <http://localhost:8080/exist/apps/dashboard/login.html>. 
+However, the version of HSG included in the `hsg-project-1.0` Docker image is not updated automatically with the latest commits to GitHub. The following steps are needed once to prepare eXist for you to deploy updated versions of any repositories. 
+
+1. Go to the login screen for eXist's Dashboard app at <http://localhost:8080/exist/apps/dashboard/login.html>. 
 
 1. Log into Dashboard with username `admin` and a blank password.
 
@@ -120,6 +122,22 @@ Instead of starting eXist via a Dock icon, we will now use Docker Desktop, a uti
     - `3. Apply hsg-project settings to eXist`
     - Stop here! Don't select #4.
 
-1. Previously, to prepare your local eXist database with all of the files needed to run a local copy of HSG, you used to use the `4. Deploy all repositories to localhost`. This is no longer necessary, since our Docker image contains a pre-built version of HSG. However, as mentioned above, the Docker image is not updated automatically with the latest commits to GitHub. Thus, to install the latest version of any particular repository, open a file from that repository in oXygen and select `Deploy current file's repository to localhost`. 
+Long time users of hsg-project would expect the next step to be selecting the `4. Deploy all repositories to localhost` command. This is no longer necessary, since our Docker image contains a pre-built version of HSG. However, the Docker image is not updated automatically with the latest commits to GitHub. 
+
+Thus, to install the latest version of any particular repository, open a file from that repository in oXygen and select `Deploy current file's repository to localhost`. Or, just upload the file(s) that you're working on with `Upload current file to localhost`, and you will be able to preview your changes to the file(s) in your browser.
 
 > Note: These directions do not allow us to build and deploy hsg-shell yet.
+
+## Prepare for publishing
+
+If you publish to history.state.gov, be sure you have completed the relevant steps in the [Setup](setup) article for:
+
+- OpenVPN
+- oXygen's Data Source Explorer
+- Transmit
+
+If any of these methods are not working as expected, contact Joe.
+
+## Wrap up
+
+Congratulations! Your HSG Development Environment is now up to date!

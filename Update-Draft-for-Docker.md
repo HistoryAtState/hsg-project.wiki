@@ -50,11 +50,15 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
         open -a "Oxygen XML Editor" ~/.zshrc
 
-    In oXygen, delete the following 3 lines which should appear toward the end of the file:
+    oXygen will present a dialog asking what file type to use when opening this file. Select "Text" from the list of file types.
+
+    When the file opens in oXygen, delete the following 3 lines from the file:
 
         export NVM_DIR="$HOME/.nvm"
         [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
         [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+    These may be the only 3 lines in this file, in which case you should delete all 3 lines. 
 
     Then save and close the `.zshrc` file.
 
@@ -84,7 +88,7 @@ Instead of starting eXist via a Dock icon, we will now use Docker Desktop, a uti
 
 1. In the Search field at the top of Docker Desktop's Dashboard, enter `joewiz/hsg-project`, and an entry will appear beneath the `Images` tab, labeled `joewiz/hsg-project`. Select the `Pull` button to the right of this entry. This will trigger the download of the hsg-project image, containing eXist and the HSG code and data repositories.
 
-1. When the image has finished downloading, notice that the Images tab now contains an entry, called `joewiz/hsg-project`. Toward the right side of this entry, click on the triangle-shaped icon.
+1. Once the image has finished downloading, click on the `Images` tab in the left sidebar. Under `Local`, you should see an entry called `joewiz/hsg-project`. Toward the right side of this entry and under `Actions`, click on the `▶` (triangle-shaped) icon.
 
 1. A dialog window, "Run a new container" will appear. Click on `Optional settings` to reveal a form. Enter these values:
 
@@ -97,7 +101,7 @@ Instead of starting eXist via a Dock icon, we will now use Docker Desktop, a uti
 
 1. Select the `Run` button
 
-1. Select the `Containers` tab in the left sidebar and find the container named `hsg-project-1.0`. The icons in this entry's `Actions` section let you start and stop eXist via the triangle-shaped icon (which starts the image) and square-shaped icon (which stops it).
+1. Select the `Containers` tab in the left sidebar and find the container named `hsg-project-1.0`. The icons in this entry's `Actions` section let you start and stop eXist via the `▶` (triangle-shaped) icon (which starts the image) and the `⏹` (square-shaped) icon (which stops it).
 
 ## Set up eXist
 
@@ -109,24 +113,25 @@ However, the version of HSG included in the `hsg-project-1.0` Docker image is no
 
 1. Log into Dashboard with username `admin` and a blank password.
 
-1. Select Package Manager > Available, scroll down to find the package called "Shared Resources", and select the down-facing arrow icon to download and install the Shared Resources package. 
+1. Select Package Manager > Available, scroll down to find the package called "Shared Resources", and select the `⤓` (down-facing arrow) icon to download and install the Shared Resources package. 
 
 ## Set up oXygen
 
 1. Start oXygen XML Editor by clicking on its app icon in your Dock.
 
-1. From the External Tools toolbar menu (i.e., the green, triangle-shaped icon), select these, one by one, waiting for each to complete (i.e. show `BUILD SUCCESSFUL`) before proceeding:
+1. From the External Tools toolbar menu (i.e., the green `▶` triangle-shaped icon), select these, one by one, waiting for each to complete (i.e. show `BUILD SUCCESSFUL`) before proceeding:
     - `Pull updates from all repositories`
     - `1. Apply Mac settings to hsg-project`
     - `2. Clone all repositories & resources`
-    - `3. Apply hsg-project settings to eXist`
-    - Stop here! Don't select #4.
+    - Stop here! Don't select #3 or #4.
 
-Long time users of hsg-project would expect the next step to be selecting the `4. Deploy all repositories to localhost` command. This is no longer necessary, since our Docker image contains a pre-built version of HSG. However, the Docker image is not updated automatically with the latest commits to GitHub. 
+Long time users of hsg-project would expect the next step to be selecting commands #3 and #4 in this list. These commands are no longer applicable, since our Docker image contains a pre-built version of HSG. However, since the Docker image is not updated automatically with the latest commits to GitHub, new steps are needed to install the latest version of any particular repository for previewing the latest changes. 
 
-Thus, to install the latest version of any particular repository, open a file from that repository in oXygen and select `Deploy current file's repository to localhost`. Or, just upload the file(s) that you're working on with `Upload current file to localhost`, and you will be able to preview your changes to the file(s) in your browser.
+To install the latest version of any particular repository, open a file from that repository in oXygen and select `Deploy current file's repository to localhost`. 
 
-> Note: These directions do not allow us to build and deploy hsg-shell yet.
+Or, to preview a file(s) that you're working on with, select `Upload current file to localhost`, and you will be able to preview your changes to the file(s) in your browser.
+
+> Note: These directions do not allow us to build and deploy the hsg-shell repository, so you will be limited to seeing the version of this repository that is included with the image.
 
 ## Prepare for publishing
 
@@ -141,3 +146,13 @@ If any of these methods are not working as expected, contact Joe.
 ## Wrap up
 
 Congratulations! Your HSG Development Environment is now up to date!
+
+## Known issues
+
+1. These directions do not allow us to build and deploy the hsg-shell repository, so you will be limited to seeing the version of this repository that is included with the image. Contact Joe if you need a newer version of hsg-shell.
+
+1. The `Generate troubleshooting report` External Tools command may fail before completion. Any output from this report is still useful though.
+
+1. The `3. Apply hsg-project settings to eXist` and `4. Deploy all repositories to localhost` External Tools commands are no longer applicable in our environment. They will be removed when everyone has updated to this new setup.
+
+1. When downloading XML documents from Docker eXist-db, you may see whitespace issues, caused by a missing configuration setting. This will be addressed in an update to our Docker image. 

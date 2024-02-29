@@ -34,6 +34,8 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
         brew install --cask docker zulu11
 
+        mkdir ~/Downloads/hsg-project-downloads
+
     If prompted, enter the password for your the user account on your Mac. If any of the applications are already installed, Homebrew will skip them, retaining the existing installation. 
 
 1. We are no longer using the "nvm" utility. The official directions for uninstalling it can be found at https://github.com/nvm-sh/nvm?tab=readme-ov-file#uninstalling--removal, but here are directions adapted for our systems.
@@ -90,7 +92,8 @@ Instead of starting eXist via a Dock icon, we will now use Docker Desktop, a uti
     - `Ports`: In these 2 fields, enter:
         - `8080`
         - `8443`
-    - Leave the `Volumes` and `Environmental Variables` fields blank.
+    - `Volumes`: In the field on the left side, select your `Downloads/hsg-project-downloads` folder. In the field on the right side, enter `/tmp/hsg-project-downloads`
+    - `Environmental Variables`: Leave this field blank.
 
 1. Select the `Run` button
 
@@ -98,10 +101,25 @@ Instead of starting eXist via a Dock icon, we will now use Docker Desktop, a uti
 
 ## Set up eXist
 
-1. With the hsg-project-1.0.0 image started, open http://localhost:8080/exist
+1. As soon as you start the `hsg-project-1.0` container in Docker Desktop, eXist is ready, and a full copy of history.state.gov is now running at <http://localhost:8080/exist/apps/hsg-shell/>. 
 
-1. Select Dashboard, log in with username `admin` and a blank password, and select Package Manager > Available, and install the "Shared Resources"
+1. However, the version of HSG included in the `hsg-project-1.0` Docker image is not updated automatically with the latest commits to GitHub, so to prepare eXist for you to deploy updated versions of applications, you need to install one package manually. To do this, go to  the login screen for eXist's Dashboard app at <http://localhost:8080/exist/apps/dashboard/login.html>. 
 
-1. Now eXist is ready for you to deploy packages like `frus`, etc. However, instead of deploying all, we now must install packages one at a time.
+1. Log into Dashboard with username `admin` and a blank password.
+
+1. Select Package Manager > Available, scroll down to find the package called "Shared Resources", and select the down-facing arrow icon to download and install the Shared Resources package. 
+
+## Set up oXygen
+
+1. Start oXygen XML Editor by clicking on its app icon in your Dock.
+
+1. From the External Tools toolbar menu (i.e., the green, triangle-shaped icon), select these, one by one, waiting for each to complete (i.e. show `BUILD SUCCESSFUL`) before proceeding:
+    - `Pull updates from all repositories`
+    - `1. Apply Mac settings to hsg-project`
+    - `2. Clone all repositories & resources`
+    - `3. Apply hsg-project settings to eXist`
+    - Stop here! Don't select #4.
+
+1. Previously, to prepare your local eXist database with all of the files needed to run a local copy of HSG, you used to use the `4. Deploy all repositories to localhost`. This is no longer necessary, since our Docker image contains a pre-built version of HSG. However, as mentioned above, the Docker image is not updated automatically with the latest commits to GitHub. Thus, to install the latest version of any particular repository, open a file from that repository in oXygen and select `Deploy current file's repository to localhost`. 
 
 > Note: These directions do not allow us to build and deploy hsg-shell yet.

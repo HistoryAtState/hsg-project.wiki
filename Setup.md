@@ -7,8 +7,8 @@ The history.state.gov (HSG) Development Environment requires a modern computer w
 ## Requirements
 
 - A computer with:
-    - 16 GB of RAM, but at least 8 GB of RAM. This is to accommodate editing large XML files in oXygen, and running eXist, a web browser, and other apps at the same time.
-    - 50 GB of available storage space. An SSD is recommended for best performance.
+    - 16 GB of RAM. This is to accommodate editing large XML files in oXygen, and running eXist, a web browser, and other apps at the same time.
+    - 100 GB of available storage space. An SSD is recommended for best performance.
     - The Mac operating system (macOS). While macOS is not strictly necessary, we provide our own support and don't currently have resources for supporting other operating systems, so you'll be on your own in finding methods for installing the required software and adapting scripts, etc. to Windows or Linux.
 - A GitHub account
     - If you don't have one, please create one at https://github.com/join.

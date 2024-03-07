@@ -84,7 +84,7 @@ If you have the final PDF of the volume, you can make TIFFs and PNGs while you w
 
 4. Run the following command to save metadata about the images' sizes (be sure you've installed the exiftool tool as described above):
 
-        exiftool -X -r -IFD0:ImageWidth -IFD0:ImageHeight -PNG:ImageWidth -PNG:ImageHeight * > exif.xml
+        for folder in $(find * -maxdepth 0 -type d ); do cd $folder; exiftool -X -r -IFD0:ImageWidth -IFD0:ImageHeight -PNG:ImageWidth -PNG:ImageHeight * > exif.xml; cd ..; done
 
 5. Finally, upload these files to S3 with the hsg-publish application:
   - Visit hsg-publish at http://hsg-prod-backend1.hsg:8080/exist/apps/hsg-publish.

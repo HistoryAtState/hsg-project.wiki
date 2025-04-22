@@ -107,15 +107,7 @@ Instead of starting eXist via a Dock icon, we will now use Docker Desktop, a uti
 
 ## Set up eXist
 
-With the `hsg-project` image running in a Docker Desktop, eXist is ready, with a full copy of history.state.gov running at <http://localhost:8080/exist/apps/hsg-shell/>! (No more "Deploy all repositories to localhost"!)
-
-However, the version of HSG included in the `hsg-project` Docker image is not updated automatically with the latest commits made to every repository on GitHub. The following steps are needed once to prepare eXist for you to deploy updated versions of any repositories. 
-
-1. Go to the login screen for eXist's Dashboard app at <http://localhost:8080/exist/apps/dashboard/login.html>. 
-
-1. Log into Dashboard with username `admin` and a blank password.
-
-1. Select Package Manager > Available, scroll down to find the package called "Shared Resources", and select the `⤓` (down-facing arrow) icon to download and install the Shared Resources package. 
+With the `hsg-project` image running in a Docker Desktop, eXist is ready, with a full copy of history.state.gov running at <http://localhost:8080/exist/apps/hsg-shell/>. (No more "Deploy all repositories to localhost"!)
 
 ## Set up oXygen
 
@@ -133,7 +125,7 @@ To install the latest version of any particular repository, open a file from tha
 
 Or, to preview a file(s) that you're working on with, select `Upload current file to localhost`, and you will be able to preview your changes to the file(s) in your browser.
 
-> Note: These directions do not allow us to build and deploy the hsg-shell repository, so you will be limited to seeing the version of this repository that is included with the image.
+> Note: These directions do not allow us to build and deploy the hsg-shell repository, so you will be limited to seeing the version of this repository that is included with the hsg-project Docker image.
 
 ## Wrap up
 

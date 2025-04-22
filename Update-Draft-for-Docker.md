@@ -30,7 +30,7 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
 1. With Homebrew updated, we will use it to make sure you have all of the HSG software dependencies installed. Run the following commands to remove old software that is no longer needed and install our new required software:
 
-        brew uninstall --zap exist-db temurin8
+        brew uninstall --zap exist-db temurin8 openvpn-connect
 
         brew install --cask docker zulu11
 
@@ -68,7 +68,7 @@ These directions assume you have a [fully configured](setup) history.state.gov D
 
     Sometimes the problems reported by `brew doctor` are inscrutable. Contact Joe if you are unable to decipher these.
 
-1. Make sure that the following icons are in your Dock: Docker, oXygen XML Editor, GitHub Desktop, and OpenVPN Connect. If any are not there, go to Finder, and select `Go > Applications`, and drag the respective applications' icons into the dock.
+1. Make sure that the following icons are in your Dock: Docker, oXygen XML Editor, and GitHub Desktop. If any are not there, go to Finder, and select `Go > Applications`, and drag the respective applications' icons into the dock.
 
 ## Set up eXist using Docker Desktop
 
@@ -134,16 +134,6 @@ To install the latest version of any particular repository, open a file from tha
 Or, to preview a file(s) that you're working on with, select `Upload current file to localhost`, and you will be able to preview your changes to the file(s) in your browser.
 
 > Note: These directions do not allow us to build and deploy the hsg-shell repository, so you will be limited to seeing the version of this repository that is included with the image.
-
-## Prepare for publishing
-
-If you publish to history.state.gov, be sure you have completed the relevant steps in the [Setup](setup) article for:
-
-- OpenVPN
-- oXygen's Data Source Explorer
-- Transmit
-
-If any of these methods are not working as expected, contact Joe.
 
 ## Wrap up
 

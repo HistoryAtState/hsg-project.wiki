@@ -92,7 +92,7 @@ Instead of starting eXist via a Dock icon, we will now use Docker Desktop, a uti
 
 1. A dialog window, "Run a new container" will appear. Click on `Optional settings` to reveal a form. Enter these values:
 
-    - `Container name`: `hsg-project-1.0`
+    - `Container name`: `hsg-project-YYYY-MM-DD` (where YYYY-MM-DD is the current date, e.g., 2025-04-22)
     - `Ports`: In these 2 fields, enter:
         - `8080`
         - `8443`
@@ -103,13 +103,13 @@ Instead of starting eXist via a Dock icon, we will now use Docker Desktop, a uti
 
 1. Docker Desktop will switch you to the `Containers` pane (in the listing of panes in the left sidebar), and within that pane the `Logs` tab. You will see logging messages showing that eXist is starting. You'll know that eXist finishes its startup when, after a few moments, you see the logging message, "Server has started, listening on: ..."
 
-1. Return to the list of containers by selecting the `Containers` tab in the left sidebar. Find the container named `hsg-project-1.0`. The icons in this entry's `Actions` section let you start and stop eXist via the `▶` (triangle-shaped) icon (which starts the image) and the `⏹` (square-shaped) icon (which stops it). The container should already be running.
+1. Return to the list of containers by selecting the `Containers` tab in the left sidebar. Find the container named `hsg-project-YYYY-MM-DD`. The icons in this entry's `Actions` section let you start and stop eXist via the `▶` (triangle-shaped) icon (which starts the image) and the `⏹` (square-shaped) icon (which stops it). The container should already be running.
 
 ## Set up eXist
 
-With the `hsg-project-1.0` image running in Docker Desktop, eXist is ready, with a full copy of history.state.gov running at <http://localhost:8080/exist/apps/hsg-shell/>! (No more "Deploy all repositories to localhost"!)
+With the `hsg-project` image running in a Docker Desktop, eXist is ready, with a full copy of history.state.gov running at <http://localhost:8080/exist/apps/hsg-shell/>! (No more "Deploy all repositories to localhost"!)
 
-However, the version of HSG included in the `hsg-project-1.0` Docker image is not updated automatically with the latest commits made to every repository on GitHub. The following steps are needed once to prepare eXist for you to deploy updated versions of any repositories. 
+However, the version of HSG included in the `hsg-project` Docker image is not updated automatically with the latest commits made to every repository on GitHub. The following steps are needed once to prepare eXist for you to deploy updated versions of any repositories. 
 
 1. Go to the login screen for eXist's Dashboard app at <http://localhost:8080/exist/apps/dashboard/login.html>. 
 
